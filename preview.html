@@ -294,6 +294,8 @@ async function listProducts(){
   $('#add').onclick=()=>productForm({});
   document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>productForm(data.find(x=>x.id==b.dataset.e)));
 }
+const STB='/storage/v1/object/public/images/';
+async function rmFile(u){try{if(u&&u.includes(STB)){const n=decodeURIComponent(u.split(STB)[1].split('?')[0]);await sb.storage.from('images').remove([n])}}catch(x){}}
 function productForm(p){
   $('#tab').innerHTML=`<div class="panel"><h2>${p.id?'تعديل منتج':'منتج جديد'}</h2><form id="pf" class="grid2">
   <div class="full"><label>اسم المنتج</label><input id="n" value="${aesc(p.name)}" required></div>
@@ -302,17 +304,18 @@ function productForm(p){
   <div class="full"><label>الوصف</label><textarea id="d">${aesc(p.description)}</textarea></div>
   <div><label>شارة (مثل: مميز، متوفر)</label><input id="b" value="${aesc(p.badge)}"></div>
   <div><label>الترتيب (رقم أصغر يظهر أولًا)</label><input id="so" type="number" value="${p.sort??0}"></div>
-  <div class="full"><label>الصورة</label><input type="file" id="f" accept="image/*"><img class="preview" id="pv" src="${aesc(img(p.image_url))}"></div>
+  <div class="full"><label>الصورة</label><input type="file" id="f" accept="image/*"><img class="preview" id="pv" src="${aesc(img(p.image_url))}"><div class="bar" style="margin-top:8px"><button class="btn s" type="button" id="rmimg">حذف الصورة</button></div></div>
   <div class="full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="v" style="width:auto" ${p.visible===false?'':'checked'}> يظهر في الموقع</label></div>
   <div class="full bar"><button class="btn" type="submit">حفظ</button><button class="btn s" type="button" id="cn">إلغاء</button>${p.id?'<button class="btn d" type="button" id="dl">حذف</button>':''}</div></form></div>`;
   let url=p.image_url||'';
-  $('#f').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#pv').src=URL.createObjectURL(f);try{url=await upload(f)}catch(x){toast('فشل رفع الصورة')}};
-  $('#cn').onclick=show;
-  if(p.id)$('#dl').onclick=async()=>{if(confirm('حذف المنتج؟')){await sb.from('products').delete().eq('id',p.id);toast('تم الحذف');show()}};
+  $('#f').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#pv').src=URL.createObjectURL(f);try{if(url&&url!==p.image_url)await rmFile(url);url=await upload(f)}catch(x){toast('فشل رفع الصورة')}};
+  $('#rmimg').onclick=async()=>{if(url&&url!==p.image_url)await rmFile(url);url='';$('#f').value='';$('#pv').removeAttribute('src');$('#pv').style.display='none';toast('اتشالت الصورة، اضغط حفظ')};
+  $('#cn').onclick=async()=>{if(url&&url!==p.image_url)await rmFile(url);show()};
+  if(p.id)$('#dl').onclick=async()=>{if(confirm('حذف المنتج؟')){await sb.from('products').delete().eq('id',p.id);await rmFile(p.image_url);if(url&&url!==p.image_url)await rmFile(url);toast('تم الحذف');show()}};
   $('#pf').onsubmit=async e=>{e.preventDefault();
     const row={name:$('#n').value,category:$('#c').value,price:$('#pr').value===''?null:Number($('#pr').value),description:$('#d').value,badge:$('#b').value,sort:Number($('#so').value||0),image_url:url,visible:$('#v').checked};
     const q=p.id?sb.from('products').update(row).eq('id',p.id):sb.from('products').insert(row);
-    const {error}=await q;if(error)return toast('حدث خطأ، حاول تاني');toast('تم الحفظ');show()};
+    const {error}=await q;if(error)return toast('حدث خطأ، حاول تاني');if(p.image_url&&p.image_url!==url)await rmFile(p.image_url);toast('تم الحفظ');show()};
 }
 async function listCats(){
   $('#tab').innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 10px"><button class="btn" id="add">+ تصنيف جديد</button></div>${cats.map(c=>`<div class="row"><img src="${aesc(img(c.image_url))}"><div class="t"><b>${aesc(c.name)}</b></div><button class="btn s" data-e="${c.id}">تعديل</button></div>`).join('')}</div>`;
