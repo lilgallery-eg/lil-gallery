@@ -62,6 +62,18 @@ section{padding:68px 0}
 .av{font-weight:700;color:#3e7c4f}
 .av.off{color:#b34724}
 .btn.off{background:#b9bdb0;pointer-events:none}
+.pvm{position:fixed;inset:0;background:rgba(31,42,32,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.pvc{background:#fff;border-radius:20px;max-width:430px;width:100%;max-height:90vh;overflow:auto;padding:18px;position:relative}
+.pvc .ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/1;background:#f3f0e9}
+.pvc .ph img,.pvc .ph video{width:100%;height:100%;object-fit:cover;display:block}
+.pvx{position:absolute;top:10px;inset-inline-end:10px;z-index:2;background:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.pvc h3{margin:12px 0 4px;font-size:20px}
+.pvc .pvcat{color:#8b9077;font-size:13px;margin-bottom:8px}
+.pvc p{color:#5c624f;font-size:15px;line-height:1.7;margin:8px 0 12px}
+.pvc .pvr{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+.pvc .pvr .price{font-size:20px;font-weight:800}
+.pvc .pvr del{color:#a6ab97}
+.pvc .btn{flex:1;text-align:center}
 .old{color:#a39a8b;font-size:14px;font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
 .ph video{width:100%;height:100%;object-fit:cover}
 .vplay{position:absolute;bottom:12px;inset-inline-start:12px;background:rgba(0,0,0,.55);color:#fff;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}
@@ -207,7 +219,7 @@ video.preview{width:240px;height:auto}
 
 <div id="appView" class="wrap hide">
  <div class="top"><h1>لوحة الإدارة</h1><div><a class="btn s" href="#" style="text-decoration:none;display:inline-block">عرض الموقع</a> <button class="btn s" id="pwbtn">تغيير كلمة السر</button> <button class="btn s" id="out">خروج</button></div></div>
- <div class="tabs"><button data-t="products" class="on">المنتجات</button><button data-t="categories">التصنيفات</button><button data-t="settings">نصوص الموقع</button></div>
+ <div class="tabs"><button data-t="categories" class="on">التصنيفات</button><button data-t="products">المنتجات</button><button data-t="settings">نصوص الموقع</button></div>
  <div id="tab"></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -222,6 +234,9 @@ const $=s=>document.querySelector(s);
 const img=u=>!u?'https://umdszldkfjiogdqksbog.supabase.co/storage/v1/object/public/images/5-hero.jpg':(u=>{if(/^https?:/.test(u))return u;const b=u.replace(/^img\//,'');const m={'hero.jpg':'5-hero.jpg','p1.jpg':'6-p1.jpg','p2.jpg':'7-p2.jpg','p3.jpg':'8-p3.jpg','p4.jpg':'9-p4.jpg'};return 'https://umdszldkfjiogdqksbog.supabase.co/storage/v1/object/public/images/'+(m[b]||b)})(u);
 const fmt=n=>Number(n).toLocaleString('ar-EG')+' ج.م';
 let P=[],C=[],S={};
+function openPV(p){closePV();const m=document.createElement('div');m.className='pvm';m.id='pvm';m.innerHTML=`<div class="pvc"><button class="pvx" aria-label="إغلاق">✕</button><div class="ph">${p.video_url?`<video src="${esc(p.video_url)}" controls autoplay playsinline poster="${esc(img(p.image_url))}"></video>`:`<img src="${esc(img(p.image_url))}" alt="${esc(p.name)}">`}${p.discount>0?`<span class="st2">-${p.discount}%</span>`:''}</div><h3>${esc(p.name)}</h3><div class="pvcat">${esc(p.category)} · <span class="av${p.available===false?' off':''}">${p.available===false?'غير متوفر':'متوفر'}</span></div>${p.description?`<p>${esc(p.description)}</p>`:''}<div class="pvr"><span class="price">${p.price?(p.discount>0?fmt(Math.round(p.price*(100-p.discount)/100)):fmt(p.price)):''}</span>${p.discount>0&&p.price?`<del>${fmt(p.price)}</del>`:''}${p.available===false?'<span class="btn off">غير متوفر</span>':`<a class="btn" href="${wa('أريد '+p.name)}">اطلب الآن</a>`}</div></div>`;m.onclick=e=>{if(e.target===m||e.target.closest('.pvx'))closePV()};document.body.appendChild(m);document.addEventListener('keydown',escPV)}
+function closePV(){const m=document.getElementById('pvm');if(m)m.remove();document.removeEventListener('keydown',escPV)}
+function escPV(e){if(e.key==='Escape')closePV()}
 function wa(t){return 'https://wa.me/'+(S.phone||'201092186548')+(t?'?text='+encodeURIComponent(t):'')}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function render(cat){
@@ -230,6 +245,7 @@ function render(cat){
   const list=P.filter(p=>p.visible!==false&&(!cat||cat=='الكل'||p.category==cat));
   $('#prodBox').innerHTML=list.map(p=>`<article class="card"><div class="ph"><img src="${esc(img(p.image_url))}" alt="${esc(p.name)}" loading="lazy">${p.badge?`<span class="st">${esc(p.badge)}</span>`:''}${p.discount>0?`<span class="st2">-${p.discount}%</span>`:''}${p.video_url?`<span class="vplay" data-v="${esc(p.video_url)}">▶ فيديو</span>`:''}</div><div class="b"><small>${esc(p.category)} · <span class="av${p.available===false?' off':''}">${p.available===false?'غير متوفر':'متوفر'}</span></small><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="r"><span class="price">${p.price?(p.discount>0?fmt(Math.round(p.price*(100-p.discount)/100)):fmt(p.price)):''}</span>${p.discount>0&&p.price?`<del class="old">${fmt(p.price)}</del>`:''}${p.available===false?'<span class="btn off">غير متوفر</span>':`<a class="btn" href="${wa('أريد '+p.name)}">اطلب الآن</a>`}</div></div></article>`).join('')||'<p style="grid-column:1/-1;text-align:center;color:#6d7561">لا توجد منتجات في هذا القسم حاليًا</p>';
   document.querySelectorAll('#prodBox .vplay').forEach(b=>b.onclick=()=>{b.closest('.ph').innerHTML=`<video src="${b.dataset.v}" controls autoplay playsinline></video>`});
+  document.querySelectorAll('#prodBox .card').forEach((el,i)=>{el.style.cursor='pointer';el.onclick=e=>{if(e.target.closest('a,.vplay,video'))return;openPV(list[i])}});
 }
 async function load(){
   try{
@@ -256,7 +272,7 @@ const sb=window.sb;
 const $=s=>document.querySelector('#adminRoot '+s)||document.querySelector(s);
 const aesc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const img=u=>!u?'':(u=>{if(/^https?:/.test(u))return u;const b=u.replace(/^img\//,'');const m={'hero.jpg':'5-hero.jpg','p1.jpg':'6-p1.jpg','p2.jpg':'7-p2.jpg','p3.jpg':'8-p3.jpg','p4.jpg':'9-p4.jpg'};return 'https://umdszldkfjiogdqksbog.supabase.co/storage/v1/object/public/images/'+(m[b]||b)})(u);
-let tab='products',cats=[];
+let tab='categories',cats=[],catDrill=null;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
 async function upload(file){
   const ext=(file.name.split('.').pop()||'jpg').toLowerCase();
@@ -270,7 +286,7 @@ $('#lf').onsubmit=async e=>{
   const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
   if(error)$('#err').textContent='البريد أو كلمة المرور غير صحيحة';else start();};
 $('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tab=b.dataset.t;show()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tab=b.dataset.t;catDrill=null;show()});
 window.startAdmin=start;
 $('#fp').onclick=async e=>{e.preventDefault();const m=$('#em').value.trim();
   if(!m){$('#err').textContent='اكتب الإيميل الأول وبعدين اضغط نسيت كلمة السر';return}
@@ -294,13 +310,14 @@ $('#pwbtn').onclick=pwForm;async function start(){
 async function show(){
   const r=await sb.from('categories').select('*').order('sort');cats=r.data||[];
   if(tab=='products')return listProducts();
-  if(tab=='categories')return listCats();
+  if(tab=='categories')return catDrill?listProducts(catDrill):listCats();
   return settings();
 }
-async function listProducts(){
+async function listProducts(cat){
   const {data}=await sb.from('products').select('*').order('sort');
-  $('#tab').innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 10px"><button class="btn" id="add">+ منتج جديد</button></div>${(data||[]).map(p=>`<div class="row"><img src="${aesc(img(p.image_url))}"><div class="t"><b>${aesc(p.name)}</b><small>${aesc(p.category||'')} · ${p.price??''} ج.م${p.discount?` · خصم ${p.discount}%`:''}${p.video_url?' · فيديو':''}${p.available===false?' · غير متوفر':''}${p.visible===false?' · مخفي':''}</small></div><button class="btn s" data-e="${p.id}">تعديل</button></div>`).join('')||'<p>لا توجد منتجات</p>'}</div>`;
-  $('#add').onclick=()=>productForm({});
+  const rows=(data||[]).filter(p=>!cat||p.category===cat);
+  $('#tab').innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 10px">${cat?'<button class="btn s" id="bk">→ الأقسام</button>':''}<button class="btn" id="add">+ منتج جديد${cat?' في '+cat:''}</button></div>${rows.map(p=>`<div class="row"><img src="${aesc(img(p.image_url))}"><div class="t"><b>${aesc(p.name)}</b><small>${aesc(p.category||'')} · ${p.price??''} ج.م${p.discount?` · خصم ${p.discount}%`:''}${p.video_url?' · فيديو':''}${p.available===false?' · غير متوفر':''}${p.visible===false?' · مخفي':''}</small></div><button class="btn s" data-e="${p.id}">تعديل</button></div>`).join('')||'<p>لا توجد منتجات</p>'}</div>`;
+  $('#add').onclick=()=>productForm(cat?{category:cat}:{});if(cat)$('#bk').onclick=()=>{catDrill=null;show()};
   document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>productForm(data.find(x=>x.id==b.dataset.e)));
 }
 const STB='/storage/v1/object/public/images/';
@@ -332,9 +349,9 @@ function productForm(p){
     const {error}=await q;if(error)return toast('حدث خطأ، حاول تاني');if(p.image_url&&p.image_url!==url)await rmFile(p.image_url);if(p.video_url&&p.video_url!==vurl)await rmFile(p.video_url);toast('تم الحفظ');show()};
 }
 async function listCats(){
-  $('#tab').innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 10px"><button class="btn" id="add">+ تصنيف جديد</button></div>${cats.map(c=>`<div class="row"><img src="${aesc(img(c.image_url))}"><div class="t"><b>${aesc(c.name)}</b></div><button class="btn s" data-e="${c.id}">تعديل</button></div>`).join('')}</div>`;
+  $('#tab').innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 10px"><button class="btn" id="add">+ تصنيف جديد</button></div>${cats.map(c=>`<div class="row"><img src="${aesc(img(c.image_url))}"><div class="t"><b>${aesc(c.name)}</b></div><button class="btn s" data-o="${c.id}">المنتجات</button><button class="btn s" data-e="${c.id}">تعديل</button></div>`).join('')}</div>`;
   $('#add').onclick=()=>catForm({});
-  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>catForm(cats.find(x=>x.id==b.dataset.e)));
+  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>catForm(cats.find(x=>x.id==b.dataset.e)));document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{catDrill=cats.find(x=>x.id==b.dataset.o).name;show()});
 }
 function catForm(c){
   $('#tab').innerHTML=`<div class="panel"><h2>${c.id?'تعديل تصنيف':'تصنيف جديد'}</h2><form id="cf">
