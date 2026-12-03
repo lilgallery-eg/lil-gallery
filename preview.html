@@ -60,6 +60,8 @@ section{padding:68px 0}
 .card .btn{padding:8px 16px;font-size:14px}
 .st2{position:absolute;top:12px;inset-inline-end:12px;background:var(--rose);color:#fff;font-size:12px;font-weight:700;padding:2px 12px;border-radius:999px}
 .old{color:#a39a8b;font-size:14px;font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
+.ph video{width:100%;height:100%;object-fit:cover}
+.vplay{position:absolute;bottom:12px;inset-inline-start:12px;background:rgba(0,0,0,.55);color:#fff;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}
 .why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .why div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 20px;text-align:center}
 .why i{display:block;width:44px;height:44px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,var(--rose),var(--gold))}
@@ -123,6 +125,7 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--rose)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .full{grid-column:1/-1}
 .preview{width:110px;height:110px;border-radius:14px;object-fit:cover;background:var(--blush);margin-top:8px;display:block}
+video.preview{width:240px;height:auto}
 .bar{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none}
 .toast.show{opacity:1}
@@ -222,7 +225,8 @@ function render(cat){
   $('#tabsBox').innerHTML=['الكل',...C.map(c=>c.name)].map(n=>`<button class="${(cat||'الكل')==n?'on':''}" data-c="${esc(n)}">${esc(n)}</button>`).join('');
   document.querySelectorAll('#tabsBox button').forEach(b=>b.onclick=()=>render(b.dataset.c));
   const list=P.filter(p=>p.visible!==false&&(!cat||cat=='الكل'||p.category==cat));
-  $('#prodBox').innerHTML=list.map(p=>`<article class="card"><div class="ph"><img src="${esc(img(p.image_url))}" alt="${esc(p.name)}" loading="lazy">${p.badge?`<span class="st">${esc(p.badge)}</span>`:''}${p.discount>0?`<span class="st2">-${p.discount}%</span>`:''}</div><div class="b"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="r"><span class="price">${p.price?(p.discount>0?fmt(Math.round(p.price*(100-p.discount)/100)):fmt(p.price)):''}</span>${p.discount>0&&p.price?`<del class="old">${fmt(p.price)}</del>`:''}<a class="btn" href="${wa('أريد '+p.name)}">اطلب الآن</a></div></div></article>`).join('')||'<p style="grid-column:1/-1;text-align:center;color:#6d7561">لا توجد منتجات في هذا القسم حاليًا</p>';
+  $('#prodBox').innerHTML=list.map(p=>`<article class="card"><div class="ph"><img src="${esc(img(p.image_url))}" alt="${esc(p.name)}" loading="lazy">${p.badge?`<span class="st">${esc(p.badge)}</span>`:''}${p.discount>0?`<span class="st2">-${p.discount}%</span>`:''}${p.video_url?`<span class="vplay" data-v="${esc(p.video_url)}">▶ فيديو</span>`:''}</div><div class="b"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="r"><span class="price">${p.price?(p.discount>0?fmt(Math.round(p.price*(100-p.discount)/100)):fmt(p.price)):''}</span>${p.discount>0&&p.price?`<del class="old">${fmt(p.price)}</del>`:''}<a class="btn" href="${wa('أريد '+p.name)}">اطلب الآن</a></div></div></article>`).join('')||'<p style="grid-column:1/-1;text-align:center;color:#6d7561">لا توجد منتجات في هذا القسم حاليًا</p>';
+  document.querySelectorAll('#prodBox .vplay').forEach(b=>b.onclick=()=>{b.closest('.ph').innerHTML=`<video src="${b.dataset.v}" controls autoplay playsinline></video>`});
 }
 async function load(){
   try{
@@ -292,7 +296,7 @@ async function show(){
 }
 async function listProducts(){
   const {data}=await sb.from('products').select('*').order('sort');
-  $('#tab').innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 10px"><button class="btn" id="add">+ منتج جديد</button></div>${(data||[]).map(p=>`<div class="row"><img src="${aesc(img(p.image_url))}"><div class="t"><b>${aesc(p.name)}</b><small>${aesc(p.category||'')} · ${p.price??''} ج.م${p.discount?` · خصم ${p.discount}%`:''}${p.visible===false?' · مخفي':''}</small></div><button class="btn s" data-e="${p.id}">تعديل</button></div>`).join('')||'<p>لا توجد منتجات</p>'}</div>`;
+  $('#tab').innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 10px"><button class="btn" id="add">+ منتج جديد</button></div>${(data||[]).map(p=>`<div class="row"><img src="${aesc(img(p.image_url))}"><div class="t"><b>${aesc(p.name)}</b><small>${aesc(p.category||'')} · ${p.price??''} ج.م${p.discount?` · خصم ${p.discount}%`:''}${p.video_url?' · فيديو':''}${p.visible===false?' · مخفي':''}</small></div><button class="btn s" data-e="${p.id}">تعديل</button></div>`).join('')||'<p>لا توجد منتجات</p>'}</div>`;
   $('#add').onclick=()=>productForm({});
   document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>productForm(data.find(x=>x.id==b.dataset.e)));
 }
@@ -308,17 +312,21 @@ function productForm(p){
   <div><label>شارة (مثل: مميز، متوفر)</label><input id="b" value="${aesc(p.badge)}"></div>
   <div><label>الترتيب (رقم أصغر يظهر أولًا)</label><input id="so" type="number" value="${p.sort??0}"></div>
   <div class="full"><label>الصورة</label><input type="file" id="f" accept="image/*"><img class="preview" id="pv" src="${aesc(img(p.image_url))}"><div class="bar" style="margin-top:8px"><button class="btn s" type="button" id="rmimg">حذف الصورة</button></div></div>
+  <div class="full"><label>فيديو (اختياري، بحد أقصى 50 ميجا)</label><input type="file" id="vf" accept="video/*"><video class="preview v" id="vv" controls playsinline ${p.video_url?`src="${aesc(p.video_url)}"`:''} style="${p.video_url?'':'display:none'}"></video><div class="bar" style="margin-top:8px"><button class="btn s" type="button" id="rmvid">حذف الفيديو</button></div></div>
   <div class="full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="v" style="width:auto" ${p.visible===false?'':'checked'}> يظهر في الموقع</label></div>
   <div class="full bar"><button class="btn" type="submit">حفظ</button><button class="btn s" type="button" id="cn">إلغاء</button>${p.id?'<button class="btn d" type="button" id="dl">حذف</button>':''}</div></form></div>`;
   let url=p.image_url||'';
+  let vurl=p.video_url||'';
   $('#f').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#pv').src=URL.createObjectURL(f);try{if(url&&url!==p.image_url)await rmFile(url);url=await upload(f)}catch(x){toast('فشل رفع الصورة')}};
   $('#rmimg').onclick=async()=>{if(url&&url!==p.image_url)await rmFile(url);url='';$('#f').value='';$('#pv').removeAttribute('src');$('#pv').style.display='none';toast('اتشالت الصورة، اضغط حفظ')};
-  $('#cn').onclick=async()=>{if(url&&url!==p.image_url)await rmFile(url);show()};
-  if(p.id)$('#dl').onclick=async()=>{if(confirm('حذف المنتج؟')){await sb.from('products').delete().eq('id',p.id);await rmFile(p.image_url);if(url&&url!==p.image_url)await rmFile(url);toast('تم الحذف');show()}};
+  $('#vf').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>50*1024*1024){e.target.value='';return toast('الفيديو أكبر من 50 ميجا، صغّره وجرب تاني')}const vv=$('#vv');vv.src=URL.createObjectURL(f);vv.style.display='';try{if(vurl&&vurl!==p.video_url)await rmFile(vurl);vurl=await upload(f)}catch(x){toast('فشل رفع الفيديو')}};
+  $('#rmvid').onclick=async()=>{if(vurl&&vurl!==p.video_url)await rmFile(vurl);vurl='';$('#vf').value='';const vv=$('#vv');vv.removeAttribute('src');vv.style.display='none';toast('اتشال الفيديو، اضغط حفظ')};
+  $('#cn').onclick=async()=>{if(url&&url!==p.image_url)await rmFile(url);if(vurl&&vurl!==p.video_url)await rmFile(vurl);show()};
+  if(p.id)$('#dl').onclick=async()=>{if(confirm('حذف المنتج؟')){await sb.from('products').delete().eq('id',p.id);await rmFile(p.image_url);await rmFile(p.video_url);if(url&&url!==p.image_url)await rmFile(url);if(vurl&&vurl!==p.video_url)await rmFile(vurl);toast('تم الحذف');show()}};
   $('#pf').onsubmit=async e=>{e.preventDefault();
-    const row={name:$('#n').value,category:$('#c').value,price:$('#pr').value===''?null:Number($('#pr').value),discount:$('#dc').value===''?null:Number($('#dc').value),description:$('#d').value,badge:$('#b').value,sort:Number($('#so').value||0),image_url:url,visible:$('#v').checked};
+    const row={name:$('#n').value,category:$('#c').value,price:$('#pr').value===''?null:Number($('#pr').value),discount:$('#dc').value===''?null:Number($('#dc').value),description:$('#d').value,badge:$('#b').value,video_url:vurl,sort:Number($('#so').value||0),image_url:url,visible:$('#v').checked};
     const q=p.id?sb.from('products').update(row).eq('id',p.id):sb.from('products').insert(row);
-    const {error}=await q;if(error)return toast('حدث خطأ، حاول تاني');if(p.image_url&&p.image_url!==url)await rmFile(p.image_url);toast('تم الحفظ');show()};
+    const {error}=await q;if(error)return toast('حدث خطأ، حاول تاني');if(p.image_url&&p.image_url!==url)await rmFile(p.image_url);if(p.video_url&&p.video_url!==vurl)await rmFile(p.video_url);toast('تم الحفظ');show()};
 }
 async function listCats(){
   $('#tab').innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 10px"><button class="btn" id="add">+ تصنيف جديد</button></div>${cats.map(c=>`<div class="row"><img src="${aesc(img(c.image_url))}"><div class="t"><b>${aesc(c.name)}</b></div><button class="btn s" data-e="${c.id}">تعديل</button></div>`).join('')}</div>`;
