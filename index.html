@@ -321,7 +321,7 @@ function catForm(c){
 const FIELDS=[['hero_tag','الشارة أعلى العنوان'],['hero_title','عنوان الصفحة الرئيسية'],['hero_text','النص تحت العنوان','t'],['hero_image','صورة الصفحة الرئيسية','img'],['phone','رقم واتساب بالصيغة الدولية (مثال 201092186548)'],['phone_display','الرقم الظاهر في الموقع'],['hours','مواعيد العمل'],['contact_title','عنوان قسم التواصل'],['instagram','رابط إنستجرام'],['facebook','رابط فيسبوك']];
 async function settings(){
   const {data}=await sb.from('settings').select('*');const S={};(data||[]).forEach(r=>S[r.key]=r.value);
-  $('#tab').innerHTML=`<div class="panel"><form id="sf">${FIELDS.map(([k,l,t])=>t=='t'?`<label>${l}</label><textarea data-k="${k}">${aesc(S[k])}</textarea>`:t=='img'?`<label>${l}</label><input type="file" id="hf" accept="image/*"><img class="preview" id="pv" src="${aesc(S[k])}">`:`<label>${l}</label><input data-k="${k}" value="${aesc(S[k])}">`).join('')}<div class="bar"><button class="btn" type="submit">حفظ</button></div></form></div>`;
+  $('#tab').innerHTML=`<div class="panel"><form id="sf">${FIELDS.map(([k,l,t])=>t=='t'?`<label>${l}</label><textarea data-k="${k}">${aesc(S[k])}</textarea>`:t=='img'?`<label>${l}</label><input type="file" id="hf" accept="image/*"><img class="preview" id="pv" src="${aesc(img(S[k]))}">`:`<label>${l}</label><input data-k="${k}" value="${aesc(S[k])}">`).join('')}<div class="bar"><button class="btn" type="submit">حفظ</button></div></form></div>`;
   let hero=S.hero_image||'';
   $('#hf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#pv').src=URL.createObjectURL(f);try{hero=await upload(f)}catch(x){toast('فشل رفع الصورة')}};
   $('#sf').onsubmit=async e=>{e.preventDefault();
