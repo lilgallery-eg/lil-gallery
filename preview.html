@@ -7,15 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#3a2530;--rose:#b4506b;--rose-d:#8f3a54;--blush:#fbeff1;--cream:#fffaf6;--gold:#c79a4b;--line:#f0dde1}
+:root{--ink:#2e3428;--rose:#6e8260;--rose-d:#526344;--blush:#eef3e6;--cream:#fbfaf5;--gold:#c79a4b;--line:#e2e8d8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Cairo,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.7}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:10;background:rgba(255,250,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:'Reem Kufi',Cairo;font-size:26px;color:var(--rose-d)}.logo{display:flex;align-items:center;gap:10px}.logo .lg{width:50px;height:50px;border-radius:50%;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.15)}.logo span{display:block}
+.nav{display:flex;align-items:center;justify-content:space-between;height:96px}
+.logo{font-family:'Reem Kufi',Cairo;font-size:26px;color:var(--rose-d)}.logo{display:flex;align-items:center;gap:10px}.logo .lg{width:92px;height:92px;border-radius:50%;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.15)}.logo span{display:block}
 .logo small{display:block;font:600 11px Cairo;color:var(--gold);letter-spacing:.5px;margin-top:-6px}
 nav ul{display:flex;gap:26px;list-style:none;font-weight:600}
 nav a:hover{color:var(--rose)}
@@ -27,16 +27,16 @@ nav a:hover{color:var(--rose)}
 .tag{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--rose-d);padding:4px 14px;border-radius:999px;font-weight:600;font-size:14px;margin-bottom:16px}
 h1{font-size:clamp(34px,5vw,56px);line-height:1.25;font-weight:800;margin-bottom:14px}
 h1 em{font-style:normal;color:var(--rose)}
-.hero p{font-size:18px;color:#6b5560;max-width:520px;margin-bottom:26px}
+.hero p{font-size:18px;color:#5d6650;max-width:520px;margin-bottom:26px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero-img{position:relative}
-.hero-img img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:36% 64% 40% 60%/50% 40% 60% 50%;box-shadow:0 24px 60px rgba(180,80,107,.25)}
+.hero-img img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:36% 64% 40% 60%/50% 40% 60% 50%;box-shadow:0 24px 60px rgba(82,99,68,.30)}
 .badge{position:absolute;bottom:6%;inset-inline-start:-4%;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.1);font-weight:700;font-size:14px}
 .badge b{color:var(--gold)}
 section{padding:68px 0}
 .head{text-align:center;margin-bottom:36px}
 .head h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
-.head p{color:#7a6670;margin-top:6px}
+.head p{color:#6d7561;margin-top:6px}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .cat{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;display:block}
 .cat img{width:100%;height:100%;object-fit:cover;transition:.4s}
@@ -54,7 +54,7 @@ section{padding:68px 0}
 .card .b{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card small{color:var(--rose)}
 .card h3{font-size:19px}
-.card p{color:#7a6670;font-size:14.5px;flex:1}
+.card p{color:#6d7561;font-size:14.5px;flex:1}
 .card .r{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
 .price{font-weight:800;font-size:20px;color:var(--rose-d)}
 .card .btn{padding:8px 16px;font-size:14px}
@@ -62,19 +62,19 @@ section{padding:68px 0}
 .why div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 20px;text-align:center}
 .why i{display:block;width:44px;height:44px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,var(--rose),var(--gold))}
 .why h3{font-size:18px;margin-bottom:4px}
-.why p{font-size:14.5px;color:#7a6670}
+.why p{font-size:14.5px;color:#6d7561}
 .steps{background:var(--blush)}
 .st3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
 .st3 div{background:#fff;border-radius:20px;padding:26px;position:relative}
 .st3 div:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;inset-inline-start:22px;width:38px;height:38px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:800}
 .st3 h3{margin-bottom:4px}
-.st3 p{color:#7a6670;font-size:15px}
+.st3 p{color:#6d7561;font-size:15px}
 .contact{text-align:center}
 .box{background:linear-gradient(135deg,var(--rose-d),var(--rose));color:#fff;border-radius:30px;padding:54px 24px}
 .box h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:8px}
 .box p{opacity:.9;margin-bottom:22px}
 .box .btn{background:#fff;color:var(--rose-d);font-size:18px;padding:14px 30px}
-footer{padding:34px 0;color:#7a6670;font-size:14px;text-align:center}
+footer{padding:34px 0;color:#6d7561;font-size:14px;text-align:center}
 footer .logo{font-size:22px;margin-bottom:4px}
 .fab{position:fixed;bottom:18px;inset-inline-end:18px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:20}
 .fab svg{width:30px;height:30px;fill:#fff}
@@ -89,13 +89,13 @@ footer .logo{font-size:22px;margin-bottom:4px}
  .hero{padding:30px 0 40px}
 }
 </style><style>
-:root{--ink:#3a2530;--rose:#b4506b;--rose-d:#8f3a54;--blush:#fbeff1;--cream:#fffaf6;--line:#f0dde1}
+:root{--ink:#2e3428;--rose:#6e8260;--rose-d:#526344;--blush:#eef3e6;--cream:#fbfaf5;--line:#e2e8d8}
 
 #adminRoot{font-family:Cairo,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
 .wrap{max-width:900px;margin:0 auto;padding:20px}
 .login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;text-align:center}
 .login h1{font-size:24px;color:var(--rose-d);margin-bottom:4px}
-.login p{color:#7a6670;margin-bottom:18px;font-size:14px}
+.login p{color:#6d7561;margin-bottom:18px;font-size:14px}
 label{display:block;text-align:right;font-weight:600;font-size:14px;margin:12px 0 4px}
 input,textarea,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 textarea{min-height:80px;resize:vertical}
@@ -117,7 +117,7 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--rose)}
 .row img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--blush)}
 .row .t{flex:1;min-width:0}
 .row .t b{display:block}
-.row .t small{color:#7a6670}
+.row .t small{color:#6d7561}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .full{grid-column:1/-1}
 .preview{width:110px;height:110px;border-radius:14px;object-fit:cover;background:var(--blush);margin-top:8px;display:block}
@@ -220,7 +220,7 @@ function render(cat){
   $('#tabsBox').innerHTML=['الكل',...C.map(c=>c.name)].map(n=>`<button class="${(cat||'الكل')==n?'on':''}" data-c="${esc(n)}">${esc(n)}</button>`).join('');
   document.querySelectorAll('#tabsBox button').forEach(b=>b.onclick=()=>render(b.dataset.c));
   const list=P.filter(p=>p.visible!==false&&(!cat||cat=='الكل'||p.category==cat));
-  $('#prodBox').innerHTML=list.map(p=>`<article class="card"><div class="ph"><img src="${esc(img(p.image_url))}" alt="${esc(p.name)}" loading="lazy">${p.badge?`<span class="st">${esc(p.badge)}</span>`:''}</div><div class="b"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="r"><span class="price">${p.price?fmt(p.price):''}</span><a class="btn" href="${wa('أريد '+p.name)}">اطلب الآن</a></div></div></article>`).join('')||'<p style="grid-column:1/-1;text-align:center;color:#7a6670">لا توجد منتجات في هذا القسم حاليًا</p>';
+  $('#prodBox').innerHTML=list.map(p=>`<article class="card"><div class="ph"><img src="${esc(img(p.image_url))}" alt="${esc(p.name)}" loading="lazy">${p.badge?`<span class="st">${esc(p.badge)}</span>`:''}</div><div class="b"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="r"><span class="price">${p.price?fmt(p.price):''}</span><a class="btn" href="${wa('أريد '+p.name)}">اطلب الآن</a></div></div></article>`).join('')||'<p style="grid-column:1/-1;text-align:center;color:#6d7561">لا توجد منتجات في هذا القسم حاليًا</p>';
 }
 async function load(){
   try{
