@@ -193,6 +193,7 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--rose)}
   <label>كلمة المرور</label><input type="password" id="pw" autocomplete="current-password" required>
   <div class="err" id="err"></div>
   <button class="btn" type="submit">دخول</button>
+  <p style="text-align:center;margin-top:12px"><a href="#" id="fp" style="color:var(--rose,#b2506b)">نسيت كلمة السر؟</a></p>
  </form>
 </div>
 
@@ -241,7 +242,7 @@ async function load(){
 }
 load();
 </script>
-<script>(()=>{
+<script>(()=>{const REC=location.search.includes('recover=1');
 const sb=window.sb;
 const $=s=>document.querySelector('#adminRoot '+s)||document.querySelector(s);
 const aesc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -262,7 +263,11 @@ $('#lf').onsubmit=async e=>{
 $('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tab=b.dataset.t;show()});
 window.startAdmin=start;
-$('#pwbtn').onclick=()=>{
+$('#fp').onclick=async e=>{e.preventDefault();const m=$('#em').value.trim();
+  if(!m){$('#err').textContent='اكتب الإيميل الأول وبعدين اضغط نسيت كلمة السر';return}
+  const {error}=await sb.auth.resetPasswordForEmail(m,{redirectTo:location.origin+location.pathname+'?recover=1'});
+  $('#err').style.color=error?'':'#2e7d32';$('#err').textContent=error?'حصل خطأ، جرب بعد شوية':'لو الإيميل صح، هيوصلك لينك لتغيير كلمة السر. شوف الإيميل (وكمان Spam).'};
+function pwForm(){
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
   $('#tab').innerHTML=`<div class="panel"><form id="pf"><h3>تغيير كلمة السر</h3><label>كلمة السر الجديدة (8 حروف على الأقل)</label><input type="password" id="np1" autocomplete="new-password" minlength="8" required><label>اكتبها تاني للتأكيد</label><input type="password" id="np2" autocomplete="new-password" minlength="8" required><div class="err" id="perr"></div><div class="bar"><button class="btn" type="submit">حفظ كلمة السر</button><button class="btn s" type="button" id="pcn">إلغاء</button></div></form></div>`;
   $('#pcn').onclick=show;
@@ -270,11 +275,12 @@ $('#pwbtn').onclick=()=>{
     if(a!==c){$('#perr').textContent='الكلمتين مش زي بعض';return}
     const {error}=await sb.auth.updateUser({password:a});
     if(error){$('#perr').textContent=/different|same/i.test(error.message)?'دي نفس كلمة السر الحالية، اختار واحدة تانية':'حصل خطأ: '+error.message;return}
-    toast('تم تغيير كلمة السر');show()};
-};async function start(){
+    toast('تم تغيير كلمة السر');if(REC){history.replaceState(null,'',location.pathname+'#admin')}show()};
+}
+$('#pwbtn').onclick=pwForm;async function start(){
   const {data}=await sb.auth.getSession();
   if(!data.session)return;
-  $('#loginView').classList.add('hide');$('#appView').classList.remove('hide');show();
+  $('#loginView').classList.add('hide');$('#appView').classList.remove('hide');show();if(REC)pwForm();
 }
 async function show(){
   const r=await sb.from('categories').select('*').order('sort');cats=r.data||[];
@@ -339,7 +345,7 @@ async function settings(){
     const {error}=await sb.from('settings').upsert(rows);toast(error?'حدث خطأ':'تم الحفظ')};
 }
 
-function route(){const ad=location.hash.startsWith('#admin');document.getElementById('siteRoot').style.display=ad?'none':'';document.getElementById('adminRoot').classList.toggle('hide',!ad);if(ad){document.body.style.background='var(--cream)';if(window.startAdmin)window.startAdmin()}}
+function route(){const ad=location.hash.startsWith('#admin')||REC;document.getElementById('siteRoot').style.display=ad?'none':'';document.getElementById('adminRoot').classList.toggle('hide',!ad);if(ad){document.body.style.background='var(--cream)';if(window.startAdmin)window.startAdmin()}}
 window.addEventListener('hashchange',route);
 route();
 
