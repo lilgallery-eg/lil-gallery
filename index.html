@@ -58,6 +58,8 @@ section{padding:68px 0}
 .card .r{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
 .price{font-weight:800;font-size:20px;color:var(--rose-d)}
 .card .btn{padding:8px 16px;font-size:14px}
+.st2{position:absolute;top:12px;inset-inline-end:12px;background:var(--rose);color:#fff;font-size:12px;font-weight:700;padding:2px 12px;border-radius:999px}
+.old{color:#a39a8b;font-size:14px;font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
 .why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .why div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 20px;text-align:center}
 .why i{display:block;width:44px;height:44px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,var(--rose),var(--gold))}
@@ -220,7 +222,7 @@ function render(cat){
   $('#tabsBox').innerHTML=['الكل',...C.map(c=>c.name)].map(n=>`<button class="${(cat||'الكل')==n?'on':''}" data-c="${esc(n)}">${esc(n)}</button>`).join('');
   document.querySelectorAll('#tabsBox button').forEach(b=>b.onclick=()=>render(b.dataset.c));
   const list=P.filter(p=>p.visible!==false&&(!cat||cat=='الكل'||p.category==cat));
-  $('#prodBox').innerHTML=list.map(p=>`<article class="card"><div class="ph"><img src="${esc(img(p.image_url))}" alt="${esc(p.name)}" loading="lazy">${p.badge?`<span class="st">${esc(p.badge)}</span>`:''}</div><div class="b"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="r"><span class="price">${p.price?fmt(p.price):''}</span><a class="btn" href="${wa('أريد '+p.name)}">اطلب الآن</a></div></div></article>`).join('')||'<p style="grid-column:1/-1;text-align:center;color:#6d7561">لا توجد منتجات في هذا القسم حاليًا</p>';
+  $('#prodBox').innerHTML=list.map(p=>`<article class="card"><div class="ph"><img src="${esc(img(p.image_url))}" alt="${esc(p.name)}" loading="lazy">${p.badge?`<span class="st">${esc(p.badge)}</span>`:''}${p.discount>0?`<span class="st2">-${p.discount}%</span>`:''}</div><div class="b"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="r"><span class="price">${p.price?(p.discount>0?fmt(Math.round(p.price*(100-p.discount)/100)):fmt(p.price)):''}</span>${p.discount>0&&p.price?`<del class="old">${fmt(p.price)}</del>`:''}<a class="btn" href="${wa('أريد '+p.name)}">اطلب الآن</a></div></div></article>`).join('')||'<p style="grid-column:1/-1;text-align:center;color:#6d7561">لا توجد منتجات في هذا القسم حاليًا</p>';
 }
 async function load(){
   try{
@@ -290,7 +292,7 @@ async function show(){
 }
 async function listProducts(){
   const {data}=await sb.from('products').select('*').order('sort');
-  $('#tab').innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 10px"><button class="btn" id="add">+ منتج جديد</button></div>${(data||[]).map(p=>`<div class="row"><img src="${aesc(img(p.image_url))}"><div class="t"><b>${aesc(p.name)}</b><small>${aesc(p.category||'')} · ${p.price??''} ج.م${p.visible===false?' · مخفي':''}</small></div><button class="btn s" data-e="${p.id}">تعديل</button></div>`).join('')||'<p>لا توجد منتجات</p>'}</div>`;
+  $('#tab').innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 10px"><button class="btn" id="add">+ منتج جديد</button></div>${(data||[]).map(p=>`<div class="row"><img src="${aesc(img(p.image_url))}"><div class="t"><b>${aesc(p.name)}</b><small>${aesc(p.category||'')} · ${p.price??''} ج.م${p.discount?` · خصم ${p.discount}%`:''}${p.visible===false?' · مخفي':''}</small></div><button class="btn s" data-e="${p.id}">تعديل</button></div>`).join('')||'<p>لا توجد منتجات</p>'}</div>`;
   $('#add').onclick=()=>productForm({});
   document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>productForm(data.find(x=>x.id==b.dataset.e)));
 }
@@ -301,6 +303,7 @@ function productForm(p){
   <div class="full"><label>اسم المنتج</label><input id="n" value="${aesc(p.name)}" required></div>
   <div><label>التصنيف</label><select id="c">${cats.map(c=>`<option ${c.name==p.category?'selected':''}>${aesc(c.name)}</option>`).join('')}</select></div>
   <div><label>السعر (ج.م)</label><input id="pr" type="number" min="0" value="${p.price??''}"></div>
+  <div><label>خصم % (اختياري)</label><input id="dc" type="number" min="0" max="90" value="${p.discount??''}"></div>
   <div class="full"><label>الوصف</label><textarea id="d">${aesc(p.description)}</textarea></div>
   <div><label>شارة (مثل: مميز، متوفر)</label><input id="b" value="${aesc(p.badge)}"></div>
   <div><label>الترتيب (رقم أصغر يظهر أولًا)</label><input id="so" type="number" value="${p.sort??0}"></div>
@@ -313,7 +316,7 @@ function productForm(p){
   $('#cn').onclick=async()=>{if(url&&url!==p.image_url)await rmFile(url);show()};
   if(p.id)$('#dl').onclick=async()=>{if(confirm('حذف المنتج؟')){await sb.from('products').delete().eq('id',p.id);await rmFile(p.image_url);if(url&&url!==p.image_url)await rmFile(url);toast('تم الحذف');show()}};
   $('#pf').onsubmit=async e=>{e.preventDefault();
-    const row={name:$('#n').value,category:$('#c').value,price:$('#pr').value===''?null:Number($('#pr').value),description:$('#d').value,badge:$('#b').value,sort:Number($('#so').value||0),image_url:url,visible:$('#v').checked};
+    const row={name:$('#n').value,category:$('#c').value,price:$('#pr').value===''?null:Number($('#pr').value),discount:$('#dc').value===''?null:Number($('#dc').value),description:$('#d').value,badge:$('#b').value,sort:Number($('#so').value||0),image_url:url,visible:$('#v').checked};
     const q=p.id?sb.from('products').update(row).eq('id',p.id):sb.from('products').insert(row);
     const {error}=await q;if(error)return toast('حدث خطأ، حاول تاني');if(p.image_url&&p.image_url!==url)await rmFile(p.image_url);toast('تم الحفظ');show()};
 }
