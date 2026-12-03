@@ -280,7 +280,7 @@ function pwForm(){
 $('#pwbtn').onclick=pwForm;async function start(){
   const {data}=await sb.auth.getSession();
   if(!data.session)return;
-  $('#loginView').classList.add('hide');$('#appView').classList.remove('hide');show();if(REC)pwForm();
+  $('#loginView').classList.add('hide');$('#appView').classList.remove('hide');await show();if(REC)pwForm();
 }
 async function show(){
   const r=await sb.from('categories').select('*').order('sort');cats=r.data||[];
