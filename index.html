@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ليل جاليري | ورد وهدايا وتنظيم مناسبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a2530;--rose:#b4506b;--rose-d:#8f3a54;--blush:#fbeff1;--cream:#fffaf6;--gold:#c79a4b;--line:#f0dde1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,250,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Reem Kufi',Cairo;font-size:26px;color:var(--rose-d)}
+.logo small{display:block;font:600 11px Cairo;color:var(--gold);letter-spacing:.5px;margin-top:-6px}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:600}
+nav a:hover{color:var(--rose)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--rose);color:#fff;padding:11px 22px;border-radius:999px;font-weight:700;transition:.2s;border:0;cursor:pointer}
+.btn:hover{background:var(--rose-d);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--rose-d);border:1.5px solid var(--rose)}
+.hero{background:linear-gradient(160deg,var(--blush),var(--cream) 70%);padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--rose-d);padding:4px 14px;border-radius:999px;font-weight:600;font-size:14px;margin-bottom:16px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.25;font-weight:800;margin-bottom:14px}
+h1 em{font-style:normal;color:var(--rose)}
+.hero p{font-size:18px;color:#6b5560;max-width:520px;margin-bottom:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-img{position:relative}
+.hero-img img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:36% 64% 40% 60%/50% 40% 60% 50%;box-shadow:0 24px 60px rgba(180,80,107,.25)}
+.badge{position:absolute;bottom:6%;inset-inline-start:-4%;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.1);font-weight:700;font-size:14px}
+.badge b{color:var(--gold)}
+section{padding:68px 0}
+.head{text-align:center;margin-bottom:36px}
+.head h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+.head p{color:#7a6670;margin-top:6px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;display:block}
+.cat img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.cat:hover img{transform:scale(1.05)}
+.cat span{position:absolute;inset:auto 0 0 0;padding:44px 16px 16px;color:#fff;font-weight:700;font-size:18px;background:linear-gradient(transparent,rgba(58,37,48,.8))}
+.products{background:#fff}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.tabs button{font:600 15px Cairo;background:var(--blush);border:0;color:var(--rose-d);padding:8px 18px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--rose);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{position:relative;aspect-ratio:1}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .st{position:absolute;top:12px;inset-inline-start:12px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:2px 12px;border-radius:999px}
+.card .b{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card small{color:var(--rose)}
+.card h3{font-size:19px}
+.card p{color:#7a6670;font-size:14.5px;flex:1}
+.card .r{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.price{font-weight:800;font-size:20px;color:var(--rose-d)}
+.card .btn{padding:8px 16px;font-size:14px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 20px;text-align:center}
+.why i{display:block;width:44px;height:44px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,var(--rose),var(--gold))}
+.why h3{font-size:18px;margin-bottom:4px}
+.why p{font-size:14.5px;color:#7a6670}
+.steps{background:var(--blush)}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.st3 div{background:#fff;border-radius:20px;padding:26px;position:relative}
+.st3 div:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;inset-inline-start:22px;width:38px;height:38px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:800}
+.st3 h3{margin-bottom:4px}
+.st3 p{color:#7a6670;font-size:15px}
+.contact{text-align:center}
+.box{background:linear-gradient(135deg,var(--rose-d),var(--rose));color:#fff;border-radius:30px;padding:54px 24px}
+.box h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:8px}
+.box p{opacity:.9;margin-bottom:22px}
+.box .btn{background:#fff;color:var(--rose-d);font-size:18px;padding:14px 30px}
+footer{padding:34px 0;color:#7a6670;font-size:14px;text-align:center}
+footer .logo{font-size:22px;margin-bottom:4px}
+.fab{position:fixed;bottom:18px;inset-inline-end:18px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:20}
+.fab svg{width:30px;height:30px;fill:#fff}
+@media(max-width:860px){
+ nav ul{display:none}
+ .hero .wrap{grid-template-columns:1fr}
+ .hero-img{order:-1;max-width:340px;margin:0 auto}
+ .cats{grid-template-columns:repeat(2,1fr)}
+ .grid,.st3{grid-template-columns:1fr}
+ .why{grid-template-columns:repeat(2,1fr)}
+ section{padding:46px 0}
+ .hero{padding:30px 0 40px}
+}
+</style><style>
+:root{--ink:#3a2530;--rose:#b4506b;--rose-d:#8f3a54;--blush:#fbeff1;--cream:#fffaf6;--line:#f0dde1}
+
+#adminRoot{font-family:Cairo,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:20px}
+.login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;text-align:center}
+.login h1{font-size:24px;color:var(--rose-d);margin-bottom:4px}
+.login p{color:#7a6670;margin-bottom:18px;font-size:14px}
+label{display:block;text-align:right;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--rose)}
+.btn{font:700 15px Cairo;background:var(--rose);color:#fff;border:0;padding:10px 20px;border-radius:999px;cursor:pointer}
+.btn:hover{background:var(--rose-d)}
+.btn.s{background:var(--blush);color:var(--rose-d)}
+.btn.d{background:#fff;color:#b3261e;border:1.5px solid #e6b8b4}
+.login .btn{width:100%;margin-top:18px;padding:12px}
+.err{color:#b3261e;font-size:14px;margin-top:10px;min-height:20px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.top h1{font-size:22px;color:var(--rose-d)}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{font:700 15px Cairo;background:#fff;border:1.5px solid var(--line);color:var(--rose-d);padding:8px 18px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--blush)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block}
+.row .t small{color:#7a6670}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.full{grid-column:1/-1}
+.preview{width:110px;height:110px;border-radius:14px;object-fit:cover;background:var(--blush);margin-top:8px;display:block}
+.bar{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1}
+.hide{display:none!important}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div id="siteRoot">
+<header><div class="wrap nav">
+ <a href="#" class="logo">ليل جاليري<small>ورد · هدايا · مناسبات</small></a>
+ <nav><ul><li><a href="#cats">التصنيفات</a></li><li><a href="#products">المنتجات</a></li><li><a href="#why">لماذا ليل</a></li><li><a href="#contact">تواصل</a></li></ul></nav>
+ <a class="btn" href="https://wa.me/201092186548">واتساب</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <div>
+  <span class="tag" id="heroTag">صناعة يدوية بالكامل</span>
+  <h1 id="heroTitle">ورد وهدايا <em>بلمسة يدوية</em> تفرّح اللي بتحبهم</h1>
+  <p id="heroText">بوكيهات ورد طازج ومجفف، بوكسات هدايا، وتنظيم كامل للخطوبة وأعياد الميلاد والمناسبات الخاصة.</p>
+  <div class="cta"><a class="btn" href="#products">تصفح المنتجات</a><a class="btn ghost" href="https://wa.me/201092186548">اطلب عبر واتساب</a></div>
+ </div>
+ <div class="hero-img"><img id="heroImg" src="https://umdszldkfjiogdqksbog.supabase.co/storage/v1/object/public/images/5-hero.jpg" alt="ليل جاليري"><div class="badge">كل قطعة <b>لا تتكرر</b></div></div>
+</div></div>
+
+<section id="cats"><div class="wrap">
+ <div class="head"><h2>تصفح حسب التصنيف</h2><p>اختار اللي يناسب مناسبتك</p></div>
+ <div class="cats"><div id="catsBox" style="display:contents"></div></div>
+</div></section>
+
+<section class="products" id="products"><div class="wrap">
+ <div class="head"><h2>الأكثر تميزًا</h2><p>مختارات من أجمل ما جهّزناه هذا الموسم</p></div>
+ <div class="tabs" id="tabsBox"></div>
+ <div class="grid" id="prodBox"></div>
+</div></section>
+
+<section id="why"><div class="wrap">
+ <div class="head"><h2>لماذا تختارنا؟</h2></div>
+ <div class="why">
+  <div><i></i><h3>صناعة يدوية</h3><p>كل بوكيه وتنسيقة تُجهَّز يدويًا بعناية، قطعة لا تتكرر.</p></div>
+  <div><i></i><h3>ورد طازج</h3><p>نختار الورد صباح كل يوم من أفضل المزارع.</p></div>
+  <div><i></i><h3>مناسبات متكاملة</h3><p>من ركن الاستقبال حتى طاولة التورتة.</p></div>
+  <div><i></i><h3>توصيل آمن</h3><p>تغليف وتوصيل يحافظ على الورد.</p></div>
+ </div>
+</div></section>
+
+<section class="steps"><div class="wrap">
+ <div class="head"><h2>الطلب بسيط</h2></div>
+ <div class="st3">
+  <div><h3>اختار</h3><p>تصفح المنتجات واختار اللي عجبك.</p></div>
+  <div><h3>كلمنا على واتساب</h3><p>نتفق على التفاصيل والتاريخ والتوصيل.</p></div>
+  <div><h3>استلم</h3><p>نجهّز طلبك ونوصله لحد عندك.</p></div>
+ </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap"><div class="box">
+ <h2 id="contactTitle">اطلب أو استفسر عبر واتساب</h2>
+ <p id="contactLine">يوميًا من 10 ص إلى 11 م · 01092186548</p>
+ <a class="btn" href="https://wa.me/201092186548">ابدأ المحادثة الآن</a>
+</div></div></section>
+
+<footer><div class="wrap"><div class="logo">ليل جاليري</div>© 2026 ليل جاليري، جميع الحقوق محفوظة</div></footer>
+<a class="fab" href="https://wa.me/201092186548" aria-label="واتساب"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm7.3 18.4c-.3.9-1.8 1.7-2.5 1.7-.6.1-1.4.1-2.3-.1-.5-.2-1.200-.4-2-.8-3.600-1.600-5.900-5.200-6.100-5.400-.2-.2-1.400-1.900-1.400-3.600s.9-2.500 1.200-2.900c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6l1 2.500c.1.200.1.400 0 .6l-.4.600-.6.700c-.2.200-.4.400-.2.800.2.400 1 1.600 2.100 2.600 1.400 1.300 2.600 1.700 3 1.900.4.200.6.100.8-.1l1-1.200c.2-.3.500-.2.800-.1l2.400 1.100c.3.200.5.300.6.400.1.300.1 1-.2 1.800z"/></svg></a>
+
+</div><div id="adminRoot" class="hide">
+<div id="loginView" class="login">
+ <h1>لوحة إدارة ليل جاليري</h1>
+ <p>سجّل الدخول لتعديل الموقع</p>
+ <form id="lf">
+  <label>البريد الإلكتروني</label><input type="email" id="em" autocomplete="username" required>
+  <label>كلمة المرور</label><input type="password" id="pw" autocomplete="current-password" required>
+  <div class="err" id="err"></div>
+  <button class="btn" type="submit">دخول</button>
+ </form>
+</div>
+
+<div id="appView" class="wrap hide">
+ <div class="top"><h1>لوحة الإدارة</h1><div><a class="btn s" href="#" style="text-decoration:none;display:inline-block">عرض الموقع</a> <button class="btn s" id="out">خروج</button></div></div>
+ <div class="tabs"><button data-t="products" class="on">المنتجات</button><button data-t="categories">التصنيفات</button><button data-t="settings">نصوص الموقع</button></div>
+ <div id="tab"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>const SUPABASE_URL="https://umdszldkfjiogdqksbog.supabase.co";
+const SUPABASE_KEY="sb_publishable_rrQ-ByIyS91HKFJmWtwlHg_hWPvadOh";
+</script>
+<script>
+window.sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=s=>document.querySelector(s);
+const img=u=>!u?'https://umdszldkfjiogdqksbog.supabase.co/storage/v1/object/public/images/5-hero.jpg':(u=>{if(/^https?:/.test(u))return u;const b=u.replace(/^img\//,'');const m={'hero.jpg':'5-hero.jpg','p1.jpg':'6-p1.jpg','p2.jpg':'7-p2.jpg','p3.jpg':'8-p3.jpg','p4.jpg':'9-p4.jpg'};return 'https://umdszldkfjiogdqksbog.supabase.co/storage/v1/object/public/images/'+(m[b]||b)})(u);
+const fmt=n=>Number(n).toLocaleString('ar-EG')+' ج.م';
+let P=[],C=[],S={};
+function wa(t){return 'https://wa.me/'+(S.phone||'201092186548')+(t?'?text='+encodeURIComponent(t):'')}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(cat){
+  $('#tabsBox').innerHTML=['الكل',...C.map(c=>c.name)].map(n=>`<button class="${(cat||'الكل')==n?'on':''}" data-c="${esc(n)}">${esc(n)}</button>`).join('');
+  document.querySelectorAll('#tabsBox button').forEach(b=>b.onclick=()=>render(b.dataset.c));
+  const list=P.filter(p=>p.visible!==false&&(!cat||cat=='الكل'||p.category==cat));
+  $('#prodBox').innerHTML=list.map(p=>`<article class="card"><div class="ph"><img src="${esc(img(p.image_url))}" alt="${esc(p.name)}" loading="lazy">${p.badge?`<span class="st">${esc(p.badge)}</span>`:''}</div><div class="b"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="r"><span class="price">${p.price?fmt(p.price):''}</span><a class="btn" href="${wa('أريد '+p.name)}">اطلب الآن</a></div></div></article>`).join('')||'<p style="grid-column:1/-1;text-align:center;color:#7a6670">لا توجد منتجات في هذا القسم حاليًا</p>';
+}
+async function load(){
+  try{
+    const sb=window.sb;
+    const [p,c,s]=await Promise.all([sb.from('products').select('*').order('sort'),sb.from('categories').select('*').order('sort'),sb.from('settings').select('*')]);
+    if(p.error||c.error||s.error)throw 0;
+    P=p.data;C=c.data;s.data.forEach(r=>S[r.key]=r.value);
+  }catch(e){return}
+  if(S.hero_tag)$('#heroTag').textContent=S.hero_tag;
+  if(S.hero_title)$('#heroTitle').textContent=S.hero_title;
+  if(S.hero_text)$('#heroText').textContent=S.hero_text;
+  if(S.hero_image)$('#heroImg').src=img(S.hero_image);
+  if(S.contact_title)$('#contactTitle').textContent=S.contact_title;
+  $('#contactLine').textContent=(S.hours||'')+' · '+(S.phone_display||'');
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{if(!a.closest('#prodBox'))a.href=wa('')});
+  $('#catsBox').innerHTML=C.map(c=>`<a class="cat" href="#products" data-c="${esc(c.name)}"><img src="${esc(img(c.image_url))}" alt=""><span>${esc(c.name)}</span></a>`).join('');
+  document.querySelectorAll('#catsBox a').forEach(a=>a.onclick=()=>render(a.dataset.c));
+  render();
+}
+load();
+</script>
+<script>(()=>{
+const sb=window.sb;
+const $=s=>document.querySelector('#adminRoot '+s)||document.querySelector(s);
+const aesc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img=u=>!u?'':(u=>{if(/^https?:/.test(u))return u;const b=u.replace(/^img\//,'');const m={'hero.jpg':'5-hero.jpg','p1.jpg':'6-p1.jpg','p2.jpg':'7-p2.jpg','p3.jpg':'8-p3.jpg','p4.jpg':'9-p4.jpg'};return 'https://umdszldkfjiogdqksbog.supabase.co/storage/v1/object/public/images/'+(m[b]||b)})(u);
+let tab='products',cats=[];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+async function upload(file){
+  const ext=(file.name.split('.').pop()||'jpg').toLowerCase();
+  const path=Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.'+ext;
+  const {error}=await sb.storage.from('images').upload(path,file,{contentType:file.type});
+  if(error)throw error;
+  return sb.storage.from('images').getPublicUrl(path).data.publicUrl;
+}
+$('#lf').onsubmit=async e=>{
+  e.preventDefault();$('#err').textContent='';
+  const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
+  if(error)$('#err').textContent='البريد أو كلمة المرور غير صحيحة';else start();};
+$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tab=b.dataset.t;show()});
+window.startAdmin=start;async function start(){
+  const {data}=await sb.auth.getSession();
+  if(!data.session)return;
+  $('#loginView').classList.add('hide');$('#appView').classList.remove('hide');show();
+}
+async function show(){
+  const r=await sb.from('categories').select('*').order('sort');cats=r.data||[];
+  if(tab=='products')return listProducts();
+  if(tab=='categories')return listCats();
+  return settings();
+}
+async function listProducts(){
+  const {data}=await sb.from('products').select('*').order('sort');
+  $('#tab').innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 10px"><button class="btn" id="add">+ منتج جديد</button></div>${(data||[]).map(p=>`<div class="row"><img src="${aesc(img(p.image_url))}"><div class="t"><b>${aesc(p.name)}</b><small>${aesc(p.category||'')} · ${p.price??''} ج.م${p.visible===false?' · مخفي':''}</small></div><button class="btn s" data-e="${p.id}">تعديل</button></div>`).join('')||'<p>لا توجد منتجات</p>'}</div>`;
+  $('#add').onclick=()=>productForm({});
+  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>productForm(data.find(x=>x.id==b.dataset.e)));
+}
+function productForm(p){
+  $('#tab').innerHTML=`<div class="panel"><h2>${p.id?'تعديل منتج':'منتج جديد'}</h2><form id="pf" class="grid2">
+  <div class="full"><label>اسم المنتج</label><input id="n" value="${aesc(p.name)}" required></div>
+  <div><label>التصنيف</label><select id="c">${cats.map(c=>`<option ${c.name==p.category?'selected':''}>${aesc(c.name)}</option>`).join('')}</select></div>
+  <div><label>السعر (ج.م)</label><input id="pr" type="number" min="0" value="${p.price??''}"></div>
+  <div class="full"><label>الوصف</label><textarea id="d">${aesc(p.description)}</textarea></div>
+  <div><label>شارة (مثل: مميز، متوفر)</label><input id="b" value="${aesc(p.badge)}"></div>
+  <div><label>الترتيب (رقم أصغر يظهر أولًا)</label><input id="so" type="number" value="${p.sort??0}"></div>
+  <div class="full"><label>الصورة</label><input type="file" id="f" accept="image/*"><img class="preview" id="pv" src="${aesc(img(p.image_url))}"></div>
+  <div class="full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="v" style="width:auto" ${p.visible===false?'':'checked'}> يظهر في الموقع</label></div>
+  <div class="full bar"><button class="btn" type="submit">حفظ</button><button class="btn s" type="button" id="cn">إلغاء</button>${p.id?'<button class="btn d" type="button" id="dl">حذف</button>':''}</div></form></div>`;
+  let url=p.image_url||'';
+  $('#f').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#pv').src=URL.createObjectURL(f);try{url=await upload(f)}catch(x){toast('فشل رفع الصورة')}};
+  $('#cn').onclick=show;
+  if(p.id)$('#dl').onclick=async()=>{if(confirm('حذف المنتج؟')){await sb.from('products').delete().eq('id',p.id);toast('تم الحذف');show()}};
+  $('#pf').onsubmit=async e=>{e.preventDefault();
+    const row={name:$('#n').value,category:$('#c').value,price:$('#pr').value===''?null:Number($('#pr').value),description:$('#d').value,badge:$('#b').value,sort:Number($('#so').value||0),image_url:url,visible:$('#v').checked};
+    const q=p.id?sb.from('products').update(row).eq('id',p.id):sb.from('products').insert(row);
+    const {error}=await q;if(error)return toast('حدث خطأ، حاول تاني');toast('تم الحفظ');show()};
+}
+async function listCats(){
+  $('#tab').innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 10px"><button class="btn" id="add">+ تصنيف جديد</button></div>${cats.map(c=>`<div class="row"><img src="${aesc(img(c.image_url))}"><div class="t"><b>${aesc(c.name)}</b></div><button class="btn s" data-e="${c.id}">تعديل</button></div>`).join('')}</div>`;
+  $('#add').onclick=()=>catForm({});
+  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>catForm(cats.find(x=>x.id==b.dataset.e)));
+}
+function catForm(c){
+  $('#tab').innerHTML=`<div class="panel"><h2>${c.id?'تعديل تصنيف':'تصنيف جديد'}</h2><form id="cf">
+  <label>الاسم</label><input id="n" value="${aesc(c.name)}" required>
+  <label>الترتيب</label><input id="so" type="number" value="${c.sort??0}">
+  <label>الصورة</label><input type="file" id="f" accept="image/*"><img class="preview" id="pv" src="${aesc(img(c.image_url))}">
+  <div class="bar"><button class="btn" type="submit">حفظ</button><button class="btn s" type="button" id="cn">إلغاء</button>${c.id?'<button class="btn d" type="button" id="dl">حذف</button>':''}</div></form></div>`;
+  let url=c.image_url||'';
+  $('#f').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#pv').src=URL.createObjectURL(f);try{url=await upload(f)}catch(x){toast('فشل رفع الصورة')}};
+  $('#cn').onclick=show;
+  if(c.id)$('#dl').onclick=async()=>{if(confirm('حذف التصنيف؟')){await sb.from('categories').delete().eq('id',c.id);toast('تم الحذف');show()}};
+  $('#cf').onsubmit=async e=>{e.preventDefault();
+    const row={name:$('#n').value,sort:Number($('#so').value||0),image_url:url};
+    const {error}=await (c.id?sb.from('categories').update(row).eq('id',c.id):sb.from('categories').insert(row));
+    if(error)return toast('حدث خطأ');toast('تم الحفظ');show()};
+}
+const FIELDS=[['hero_tag','الشارة أعلى العنوان'],['hero_title','عنوان الصفحة الرئيسية'],['hero_text','النص تحت العنوان','t'],['hero_image','صورة الصفحة الرئيسية','img'],['phone','رقم واتساب بالصيغة الدولية (مثال 201092186548)'],['phone_display','الرقم الظاهر في الموقع'],['hours','مواعيد العمل'],['contact_title','عنوان قسم التواصل'],['instagram','رابط إنستجرام'],['facebook','رابط فيسبوك']];
+async function settings(){
+  const {data}=await sb.from('settings').select('*');const S={};(data||[]).forEach(r=>S[r.key]=r.value);
+  $('#tab').innerHTML=`<div class="panel"><form id="sf">${FIELDS.map(([k,l,t])=>t=='t'?`<label>${l}</label><textarea data-k="${k}">${aesc(S[k])}</textarea>`:t=='img'?`<label>${l}</label><input type="file" id="hf" accept="image/*"><img class="preview" id="pv" src="${aesc(S[k])}">`:`<label>${l}</label><input data-k="${k}" value="${aesc(S[k])}">`).join('')}<div class="bar"><button class="btn" type="submit">حفظ</button></div></form></div>`;
+  let hero=S.hero_image||'';
+  $('#hf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#pv').src=URL.createObjectURL(f);try{hero=await upload(f)}catch(x){toast('فشل رفع الصورة')}};
+  $('#sf').onsubmit=async e=>{e.preventDefault();
+    const rows=[...document.querySelectorAll('[data-k]')].map(i=>({key:i.dataset.k,value:i.value}));rows.push({key:'hero_image',value:hero});
+    const {error}=await sb.from('settings').upsert(rows);toast(error?'حدث خطأ':'تم الحفظ')};
+}
+
+function route(){const ad=location.hash.startsWith('#admin');document.getElementById('siteRoot').style.display=ad?'none':'';document.getElementById('adminRoot').classList.toggle('hide',!ad);if(ad){document.body.style.background='var(--cream)';if(window.startAdmin)window.startAdmin()}}
+window.addEventListener('hashchange',route);
+route();
+
+})();</script></body></html>
