@@ -351,7 +351,7 @@ async function settings(){
     const {error}=await sb.from('settings').upsert(rows);toast(error?'حدث خطأ':'تم الحفظ')};
 }
 
-function route(){const ad=location.hash.startsWith('#admin')||REC;document.getElementById('siteRoot').style.display=ad?'none':'';document.getElementById('adminRoot').classList.toggle('hide',!ad);if(ad){document.body.style.background='var(--cream)';if(window.startAdmin)window.startAdmin()}}
+function route(){const ad=location.hash.startsWith('#admin')||REC;document.getElementById('siteRoot').style.display=ad?'none':'';document.getElementById('adminRoot').classList.toggle('hide',!ad);if(ad){document.body.style.background='var(--cream)';if(window.startAdmin)window.startAdmin()}else{if(window.load)window.load()}}
 window.addEventListener('hashchange',route);
 route();
 
